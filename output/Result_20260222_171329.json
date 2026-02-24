@@ -1,0 +1,146 @@
+[
+    {
+        "timestamp": "Feb 22 09:15:01",
+        "raw_line": "Feb 22 09:15:01 server-prod sshd[5678]: Failed password for invalid user admin from 192.168.1.105 port 42312 ssh2\nFeb 22 09:15:03 server-prod sshd[5678]: Failed password for invalid user root from 192.168.1.105 port 42312 ssh2\nFeb 22 09:15:05 server-prod sshd[5678]: Failed password for invalid user support from 192.168.1.105 port 42312 ssh2\nFeb 22 09:15:08 server-prod sshd[5678]: Failed password for invalid user guest from 192.168.1.105 port 42312 ssh2\nFeb 22 09:15:10 server-prod sshd[5678]: Failed password for invalid user user1 from 192.168.1.105 port 42312 ssh2\nFeb 22 09:15:12 server-prod sshd[5678]: Failed password for invalid user test from 192.168.1.105 port 42312 ssh2\nFeb 22 09:15:15 server-prod sshd[5678]: Failed password for invalid user oracle from 192.168.1.105 port 42312 ssh2\nFeb 22 09:15:18 server-prod sshd[5678]: Failed password for invalid user mysql from 192.168.1.105 port 42312 ssh2\nFeb 22 09:15:20 server-prod sshd[5678]: Received disconnect from 192.168.1.105 port 42312:11: Bye [preauth]\nFeb 22 09:15:21 server-prod sshd[5678]: Disconnected from 192.168.1.105 port 42312 [preauth]",
+        "category": "ssh",
+        "severity": "High",
+        "score": 8,
+        "reason": "Multiple consecutive failed password attempts for various invalid users from the same IP address (192.168.1.105), followed by disconnect messages, indicate an active brute-force attack against the SSH service. The attacker is systematically attempting to guess valid usernames and passwords.",
+        "recommended_action": "Immediately block the source IP (192.168.1.105) at the network firewall or using host-based firewall rules (e.g., iptables/firewalld). Ensure strong password policies are enforced and consider implementing an intrusion prevention system like fail2ban.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": "192.168.1.105",
+            "user": "admin, root, support, guest, user1, test, oracle, mysql",
+            "process": "sshd",
+            "port": "42312",
+            "service": "ssh"
+        },
+        "dedupe_key": "SSH_BRUTE_FORCE_192.168.1.105"
+    },
+    {
+        "timestamp": "Feb 22 09:16:01",
+        "raw_line": "Feb 22 09:16:01 server-prod sshd[5701]: Failed password for invalid user admin from 192.168.1.105 port 42320 ssh2\nFeb 22 09:16:03 server-prod sshd[5701]: Failed password for invalid user root from 192.168.1.105 port 42320 ssh2\nFeb 22 09:16:05 server-prod sshd[5701]: Failed password for invalid user backup from 192.168.1.105 port 42320 ssh2\nFeb 22 09:16:08 server-prod sshd[5701]: Failed password for invalid user info from 192.168.1.105 port 42320 ssh2\nFeb 22 09:16:10 server-prod sshd[5701]: Failed password for invalid user nagios from 192.168.1.105 port 42320 ssh2",
+        "category": "ssh",
+        "severity": "High",
+        "score": 8,
+        "reason": "Another distinct session from the same source IP (192.168.1.105) showing multiple failed password attempts for various invalid users. This confirms an ongoing and persistent brute-force attack, indicating the attacker is actively probing for access.",
+        "recommended_action": "Verify and reinforce existing blocks on 192.168.1.105 to ensure full network isolation from the attacker. Review SSH configurations for security best practices (e.g., disable password authentication, use key-based authentication exclusively, limit root login, change default SSH port).",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": "192.168.1.105",
+            "user": "admin, root, backup, info, nagios",
+            "process": "sshd",
+            "port": "42320",
+            "service": "ssh"
+        },
+        "dedupe_key": "SSH_BRUTE_FORCE_192.168.1.105"
+    },
+    {
+        "timestamp": "Feb 22 09:16:12",
+        "raw_line": "Feb 22 09:16:12 server-prod sshd[5701]: Failed password for invalid user webmaster from 192.168.1.105 port 42320 ssh2\nFeb 22 09:16:15 server-prod sshd[5701]: Failed password for invalid user data from 192.168.1.105 port 42320 ssh2\nFeb 22 09:16:18 server-prod sshd[5701]: Failed password for invalid user dev from 192.168.1.105 port 42320 ssh2\nFeb 22 09:16:20 server-prod sshd[5701]: Received disconnect from 192.168.1.105 port 42320:11: Bye [preauth]",
+        "category": "ssh",
+        "severity": "High",
+        "score": 8,
+        "reason": "Multiple consecutive failed password attempts for various invalid users from the same IP address (192.168.1.105), followed by a disconnect, indicate a continued brute-force attack against the SSH service. This is a persistent and active threat.",
+        "recommended_action": "Ensure the source IP (192.168.1.105) is effectively blocked at the network and host level. Review SSH server logs for successful logins from unusual sources and implement intrusion prevention systems like fail2ban if not already in place.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": "192.168.1.105",
+            "user": "webmaster, data, dev",
+            "process": "sshd",
+            "port": "42320",
+            "service": "ssh"
+        },
+        "dedupe_key": "SSH_BRUTE_FORCE_192.168.1.105"
+    },
+    {
+        "timestamp": "Feb 22 09:17:05",
+        "raw_line": "Feb 22 09:17:05 server-prod sshd[5725]: Accepted password for jdoe from 192.168.1.50 port 50212 ssh2\nFeb 22 09:17:10 server-prod sshd[5725]: pam_unix(sshd:session): session opened for user jdoe by (uid=0)",
+        "category": "ssh",
+        "severity": "Info",
+        "score": 2,
+        "reason": "Successful SSH login by user 'jdoe' from a known internal IP address. While a legitimate event, it should be monitored, especially in context of recent brute-force attempts.",
+        "recommended_action": "Verify user 'jdoe' activity and ensure it aligns with expected behavior. Confirm that 192.168.1.50 is an authorized source for SSH access for 'jdoe'.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "192.168.1.50",
+            "user": "jdoe",
+            "process": "sshd",
+            "port": "50212",
+            "service": "ssh"
+        },
+        "dedupe_key": "SSH_ACCEPTED_LOGIN_jdoe"
+    },
+    {
+        "timestamp": "Feb 22 09:18:01",
+        "raw_line": "Feb 22 09:18:01 server-prod CRON[5800]: (root) CMD ( /usr/local/bin/security_check.sh )",
+        "category": "service",
+        "severity": "Info",
+        "score": 1,
+        "reason": "A scheduled task executed by cron as the root user. This is typically a routine system operation for maintenance or security checks.",
+        "recommended_action": "Verify that '/usr/local/bin/security_check.sh' is an authorized and expected script, and its content has not been tampered with.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": null,
+            "user": "root",
+            "process": "CRON",
+            "port": null,
+            "service": "security_check.sh"
+        },
+        "dedupe_key": "CRON_JOB_EXECUTION_security_check.sh"
+    },
+    {
+        "timestamp": "Feb 22 09:20:45",
+        "raw_line": "Feb 22 09:20:45 server-prod kernel: [12500.12] TCP: request_sock_TCP: Possible SYN flooding on port 80. Sending cookies.\nFeb 22 09:20:50 server-prod kernel: [12501.05] TCP: request_sock_TCP: Possible SYN flooding on port 80. Sending cookies.\nFeb 22 09:20:55 server-prod kernel: [12502.10] TCP: request_sock_TCP: Possible SYN flooding on port 80. Sending cookies.",
+        "category": "kernel",
+        "severity": "Critical",
+        "score": 9,
+        "reason": "Multiple kernel warnings about possible SYN flooding on port 80 indicate a potential Denial of Service (DoS) attack targeting a web service. The system is engaging SYN cookies as a defense mechanism, but this signifies a high-priority threat.",
+        "recommended_action": "Immediately investigate network traffic patterns on port 80 to identify the source and nature of the SYN flood. Implement additional DoS mitigation techniques, such as rate limiting, firewall rules, or leveraging cloud-based DoS protection services.",
+        "confidence": 0.95,
+        "extracted_entities": {
+            "ip": null,
+            "user": null,
+            "process": "kernel",
+            "port": "80",
+            "service": "TCP"
+        },
+        "dedupe_key": "KERNEL_SYN_FLOOD_PORT_80"
+    },
+    {
+        "timestamp": "Feb 22 09:25:01",
+        "raw_line": "Feb 22 09:25:01 server-prod sudo: jdoe : TTY=pts/0 ; PWD=/home/jdoe ; USER=root ; COMMAND=/usr/bin/tail -f /var/log/auth.log\nFeb 22 09:26:12 server-prod sudo: jdoe : TTY=pts/0 ; PWD=/home/jdoe ; USER=root ; COMMAND=/usr/bin/grep \"Failed\" /var/log/syslog",
+        "category": "sudo",
+        "severity": "Medium",
+        "score": 6,
+        "reason": "User 'jdoe' used sudo to execute commands requiring root privileges to inspect system authentication and syslog files for 'Failed' attempts. This action is suspicious but could be legitimate, suggesting an active investigation or monitoring activity by the user, possibly in response to the earlier brute-force attempts.",
+        "recommended_action": "Contact user 'jdoe' to confirm the legitimacy of these commands and the purpose of inspecting sensitive logs. Audit 'jdoe''s permissions and recent activity for any other unusual behavior.",
+        "confidence": 0.8,
+        "extracted_entities": {
+            "ip": null,
+            "user": "jdoe",
+            "process": "sudo",
+            "port": null,
+            "service": "tail, grep"
+        },
+        "dedupe_key": "SUDO_COMMAND_EXECUTION_jdoe"
+    },
+    {
+        "timestamp": "Feb 22 09:30:45",
+        "raw_line": "Feb 22 09:30:45 server-prod systemd[1]: Stopping User Manager for UID 1001...\nFeb 22 09:30:50 server-prod systemd[1]: Stopped User Manager for UID 1001.\nFeb 22 09:30:55 server-prod systemd[1]: Removed slice User Slice of jdoe.",
+        "category": "service",
+        "severity": "Info",
+        "score": 1,
+        "reason": "These logs indicate the normal process of a user session being stopped and cleaned up by systemd, likely corresponding to user 'jdoe' logging out. This is a routine system operation.",
+        "recommended_action": "No immediate action required. For comprehensive auditing, confirm that UID 1001 consistently maps to user 'jdoe' and that the logout was expected.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": null,
+            "user": "jdoe",
+            "process": "systemd",
+            "port": null,
+            "service": "User Manager"
+        },
+        "dedupe_key": "SYSTEMD_USER_SESSION_STOP_UID_1001"
+    }
+]

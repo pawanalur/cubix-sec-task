@@ -1,0 +1,30 @@
+<13>1 2026-02-22T14:30:05.123Z app-node-01 python 4412 ID99 - [DB_CONN] Connection timeout to postgres:5432
+<13>1 2026-02-22T14:30:06.123Z app-node-01 python 4412 ID99 - [DB_RETRY] Retrying connection attempt 1...
+<13>1 2026-02-22T14:30:07.123Z app-node-01 python 4412 ID99 - [DB_RETRY] Retrying connection attempt 2...
+<11>1 2026-02-22T14:30:08.123Z app-node-01 python 4412 ID99 - [DB_FATAL] Database cluster unreachable. Exiting.
+<14>1 2026-02-22T14:31:00.000Z app-node-01 systemd 1 - - Unit db-client.service entered failed state.
+<12>1 2026-02-22T14:31:05.000Z app-node-01 kernel - - - [994.1] Out of memory: Kill process 4412 (python)
+<13>1 2026-02-22T14:32:00.000Z app-node-02 nginx 505 - - 10.0.1.55 - - "GET /health HTTP/1.1" 200 12
+<13>1 2026-02-22T14:32:05.000Z app-node-02 nginx 505 - - 10.0.1.56 - - "GET /health HTTP/1.1" 200 12
+<11>1 2026-02-22T14:32:10.000Z app-node-02 nginx 505 - - 192.168.15.2 - - "POST /admin/login HTTP/1.1" 403 450
+<11>1 2026-02-22T14:32:11.000Z app-node-02 nginx 505 - - 192.168.15.2 - - "POST /admin/login HTTP/1.1" 403 450
+<11>1 2026-02-22T14:32:12.000Z app-node-02 nginx 505 - - 192.168.15.2 - - "POST /admin/login HTTP/1.1" 403 450
+<14>1 2026-02-22T14:35:00.000Z app-node-02 auth-svc 889 - - Authentication success for user 'api_worker'
+<13>1 2026-02-22T14:36:12.000Z app-node-02 file-svc 102 - - Uploaded 450MB file 'backup_feb.tar.gz' to S3
+<13>1 2026-02-22T14:37:00.000Z app-node-02 systemd 1 - - Starting Periodic Log Rotation...
+<13>1 2026-02-22T14:37:02.000Z app-node-02 logrotate 2201 - - logrotate: rotated /var/log/nginx/access.log
+<13>1 2026-02-22T14:37:04.000Z app-node-02 logrotate 2201 - - logrotate: rotated /var/log/syslog
+<13>1 2026-02-22T14:37:05.000Z app-node-02 systemd 1 - - Finished Periodic Log Rotation.
+<14>1 2026-02-22T14:40:00.000Z app-node-01 docker-d 400 - - Container 'redis-cache' exited with status 137 (OOM)
+<13>1 2026-02-22T14:40:05.000Z app-node-01 systemd 1 - - docker-container-redis.service: Restarting...
+<13>1 2026-02-22T14:40:10.000Z app-node-01 systemd 1 - - docker-container-redis.service: Started.
+<14>1 2026-02-22T14:45:00.000Z mgmt-node-01 cron 991 - - (root) CMD ( /usr/bin/security_audit --full )
+<13>1 2026-02-22T14:46:20.000Z mgmt-node-01 audit 992 - - Audit: User 'sysadmin' modified file /etc/hosts
+<13>1 2026-02-22T14:46:25.000Z mgmt-node-01 audit 992 - - Audit: User 'sysadmin' modified file /etc/ssh/sshd_config
+<12>1 2026-02-22T14:47:00.000Z mgmt-node-01 systemd 1 - - Reloading OpenBSD Secure Shell server...
+<13>1 2026-02-22T14:47:01.000Z mgmt-node-01 systemd 1 - - Reloaded OpenBSD Secure Shell server.
+<13>1 2026-02-22T14:50:00.000Z app-node-01 python 4450 ID99 - [METRIC] CPU usage at 88%
+<13>1 2026-02-22T14:51:00.000Z app-node-01 python 4450 ID99 - [METRIC] CPU usage at 94%
+<12>1 2026-02-22T14:52:00.000Z app-node-01 python 4450 ID99 - [ALERT] High CPU threshold exceeded.
+<13>1 2026-02-22T14:55:00.000Z app-node-01 scaler 55 - - Autoscale: Adding 1 new node 'app-node-03'
+<13>1 2026-02-22T14:56:00.000Z app-node-01 scaler 55 - - Autoscale: Node 'app-node-03' is now ACTIVE

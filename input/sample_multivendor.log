@@ -1,0 +1,30 @@
+Oct 11 22:14:15: %ASA-6-106100: access-list OUTSIDE denied tcp outside/192.168.150.77(80) -> inside/10.0.0.5(443) hit-cnt 1
+Oct 11 22:14:16: %ASA-6-106100: access-list OUTSIDE denied tcp outside/192.168.150.78(80) -> inside/10.0.0.5(443) hit-cnt 1
+Oct 11 22:14:17: %ASA-6-106100: access-list OUTSIDE denied tcp outside/192.168.150.79(80) -> inside/10.0.0.5(443) hit-cnt 1
+CEF:0|Trend Micro|Deep Security Agent|20.0.123|10|Custom IPS Rule|8|src=192.168.1.100 dst=172.16.0.1 msg=SQL Injection Attempt in URI
+CEF:0|Trend Micro|Deep Security Agent|20.0.123|10|Custom IPS Rule|8|src=192.168.1.101 dst=172.16.0.1 msg=Cross-Site Scripting (XSS)
+Oct 11 22:15:01: %SYS-5-CONFIG_I: Configured from console by vty0 (192.168.1.50)
+Oct 11 22:15:10: %ASA-4-106023: Deny tcp src outside:203.0.113.10/443 dst inside:10.1.1.25/51500 by access-group "dmz_access"
+Oct 11 22:16:10: %SEC-6-IPACCESSLOGP: list 101 denied udp 172.16.1.10(123) -> 8.8.8.8(123), 1 packet
+Oct 11 22:18:44: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down
+Oct 11 22:19:05: %OSPF-5-ADJCHG: Process 1, Nbr 10.255.255.2 on GigabitEthernet0/2 from FULL to DOWN
+CEF:0|Fortinet|FortiGate|6.4.2|00012|Virus Detected|10|srcip=10.1.1.20 dstip=8.8.8.8 file=malware.exe msg="File blocked"
+CEF:0|Fortinet|FortiGate|6.4.2|00012|Virus Detected|10|srcip=10.1.1.21 dstip=8.8.8.8 file=trojan.exe msg="File quarantined"
+Oct 11 22:20:01: %ASA-1-105005: (Primary) Power supply unit 1 failed.
+Oct 11 22:20:05: %ASA-1-105008: (Primary) High Temperature detected on Chassis.
+Oct 11 22:21:00: %SYS-5-RELOAD: Reload requested by jdoe. Reason: Maintenance.
+CEF:0|CheckPoint|SmartDefense|1.0|2|Port Scan|4|src=45.33.22.11 dst=192.168.1.5 msg="Horizontal scan"
+CEF:0|CheckPoint|SmartDefense|1.0|3|Syn Flood|9|src=45.33.22.12 dst=192.168.1.5 msg="DDoS Attempt"
+Oct 11 22:25:00: %ASA-3-212011: SNMP engineBoots is set to maximum value. Reason: error accessing data.
+Oct 11 22:30:00: %ASA-5-111008: User 'admin' executed command: show run
+Oct 11 22:30:05: %ASA-5-111008: User 'admin' executed command: write mem
+CEF:0|Symantec|Endpoint Protection|14.2|105|Download Insight|1|src=10.0.2.15 file=unknown.msi
+CEF:0|Symantec|Endpoint Protection|14.2|105|Download Insight|5|src=10.0.2.16 file=ransom.exe
+Oct 11 22:45:12: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up
+Oct 11 22:46:00: %OSPF-5-ADJCHG: Process 1, Nbr 10.255.255.2 on GigabitEthernet0/2 from DOWN to FULL
+CEF:0|ArcSight|Connector|7.1|200|Internal Buffer Full|6|msg="Events are being dropped"
+CEF:0|ArcSight|Connector|7.1|201|Connection Lost|10|msg="SIEM unavailable"
+Oct 11 22:50:00: %ASA-6-302013: Built outbound TCP connection 12345 for outside:1.1.1.1/443
+Oct 11 22:50:01: %ASA-6-302014: Teardown TCP connection 12345 for outside:1.1.1.1/443
+Oct 11 22:55:00: %ASA-4-401004: Shunned host 192.168.150.77 due to repeated access-list violations.
+Oct 11 22:56:00: %ASA-4-401004: Shunned host 192.168.150.78 due to repeated access-list violations.

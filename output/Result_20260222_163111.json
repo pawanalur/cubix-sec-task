@@ -1,0 +1,207 @@
+[
+    {
+        "timestamp": "2026-02-22T14:30:05.123Z",
+        "raw_line": "<13>1 2026-02-22T14:30:05.123Z app-node-01 python 4412 ID99 - [DB_CONN] Connection timeout to postgres:5432\n<13>1 2026-02-22T14:30:06.123Z app-node-01 python 4412 ID99 - [DB_RETRY] Retrying connection attempt 1...\n<13>1 2026-02-22T14:30:07.123Z app-node-01 python 4412 ID99 - [DB_RETRY] Retrying connection attempt 2...\n<11>1 2026-02-22T14:30:08.123Z app-node-01 python 4412 ID99 - [DB_FATAL] Database cluster unreachable. Exiting.\n<14>1 2026-02-22T14:31:00.000Z app-node-01 systemd 1 - - Unit db-client.service entered failed state.\n<12>1 2026-02-22T14:31:05.000Z app-node-01 kernel - - - [994.1] Out of memory: Kill process 4412 (python)",
+        "category": "kernel",
+        "severity": "Critical",
+        "score": 9,
+        "reason": "A critical application (python 4412) failed to connect to its database, leading to a service failure (db-client.service) and ultimately system resource exhaustion, resulting in an Out-Of-Memory kill. This indicates severe instability and unavailability.",
+        "recommended_action": "Investigate network connectivity to 'postgres:5432', analyze resource usage of 'python 4412' before OOM, and review 'db-client.service' configuration. Consider implementing resource limits or circuit breakers.",
+        "confidence": 0.95,
+        "extracted_entities": {
+            "ip": "postgres",
+            "process": "python",
+            "port": "5432",
+            "service": "db-client.service"
+        },
+        "dedupe_key": "APP_DB_FAIL_OOM_KILL"
+    },
+    {
+        "timestamp": "2026-02-22T14:32:00.000Z",
+        "raw_line": "<13>1 2026-02-22T14:32:00.000Z app-node-02 nginx 505 - - 10.0.1.55 - - \"GET /health HTTP/1.1\" 200 12",
+        "category": "network",
+        "severity": "Info",
+        "score": 0,
+        "reason": "A successful Nginx health check from IP 10.0.1.55. This indicates normal operation and service availability.",
+        "recommended_action": null,
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "10.0.1.55",
+            "process": "nginx",
+            "service": "nginx"
+        },
+        "dedupe_key": "NGINX_HEALTH_CHECK_SUCCESS"
+    },
+    {
+        "timestamp": "2026-02-22T14:32:05.000Z",
+        "raw_line": "<13>1 2026-02-22T14:32:05.000Z app-node-02 nginx 505 - - 10.0.1.56 - - \"GET /health HTTP/1.1\" 200 12",
+        "category": "network",
+        "severity": "Info",
+        "score": 0,
+        "reason": "A successful Nginx health check from IP 10.0.1.56. This indicates normal operation and service availability.",
+        "recommended_action": null,
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "10.0.1.56",
+            "process": "nginx",
+            "service": "nginx"
+        },
+        "dedupe_key": "NGINX_HEALTH_CHECK_SUCCESS"
+    },
+    {
+        "timestamp": "2026-02-22T14:32:10.000Z",
+        "raw_line": "<11>1 2026-02-22T14:32:10.000Z app-node-02 nginx 505 - - 192.168.15.2 - - \"POST /admin/login HTTP/1.1\" 403 450\n<11>1 2026-02-22T14:32:11.000Z app-node-02 nginx 505 - - 192.168.15.2 - - \"POST /admin/login HTTP/1.1\" 403 450\n<11>1 2026-02-22T14:32:12.000Z app-node-02 nginx 505 - - 192.168.15.2 - - \"POST /admin/login HTTP/1.1\" 403 450",
+        "category": "network",
+        "severity": "High",
+        "score": 7,
+        "reason": "Multiple consecutive forbidden (403) responses to '/admin/login' from IP 192.168.15.2 suggest a potential brute-force or unauthorized access attempt against the administrative interface.",
+        "recommended_action": "Investigate source IP '192.168.15.2' for malicious activity. Implement rate-limiting, IP blocking, or a Web Application Firewall (WAF) to protect the '/admin/login' endpoint.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": "192.168.15.2",
+            "process": "nginx",
+            "service": "nginx"
+        },
+        "dedupe_key": "NGINX_ADMIN_LOGIN_BRUTE_FORCE_403"
+    },
+    {
+        "timestamp": "2026-02-22T14:35:00.000Z",
+        "raw_line": "<14>1 2026-02-22T14:35:00.000Z app-node-02 auth-svc 889 - - Authentication success for user 'api_worker'",
+        "category": "auth",
+        "severity": "Info",
+        "score": 2,
+        "reason": "Successful authentication for the 'api_worker' service account. This is a normal operational event but is logged for auditability.",
+        "recommended_action": "Periodically review authentication logs for 'api_worker' to detect anomalous access patterns or unexpected usage.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "user": "api_worker",
+            "process": "auth-svc",
+            "service": "auth-svc"
+        },
+        "dedupe_key": "AUTH_SUCCESS_API_WORKER"
+    },
+    {
+        "timestamp": "2026-02-22T14:36:12.000Z",
+        "raw_line": "<13>1 2026-02-22T14:36:12.000Z app-node-02 file-svc 102 - - Uploaded 450MB file 'backup_feb.tar.gz' to S3",
+        "category": "service",
+        "severity": "Info",
+        "score": 1,
+        "reason": "A large backup file 'backup_feb.tar.gz' was successfully uploaded to S3 by 'file-svc'. This is an expected operational event for data backup processes.",
+        "recommended_action": "Verify the successful completion and integrity of the S3 backup. Ensure appropriate access controls are in place for backup storage.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "service": "file-svc",
+            "process": "file-svc"
+        },
+        "dedupe_key": "FILE_SVC_UPLOAD_S3_BACKUP"
+    },
+    {
+        "timestamp": "2026-02-22T14:37:00.000Z",
+        "raw_line": "<13>1 2026-02-22T14:37:00.000Z app-node-02 systemd 1 - - Starting Periodic Log Rotation...\n<13>1 2026-02-22T14:37:02.000Z app-node-02 logrotate 2201 - - logrotate: rotated /var/log/nginx/access.log",
+        "category": "service",
+        "severity": "Info",
+        "score": 0,
+        "reason": "Periodic log rotation process initiated and completed for Nginx access logs. This is a standard system maintenance task ensuring log file manageability.",
+        "recommended_action": null,
+        "confidence": 1.0,
+        "extracted_entities": {
+            "process": "systemd",
+            "service": "logrotate"
+        },
+        "dedupe_key": "SYSTEM_LOG_ROTATION_SUCCESS"
+    },
+    {
+        "timestamp": "2026-02-22T14:37:04.000Z",
+        "raw_line": "<13>1 2026-02-22T14:37:04.000Z app-node-02 logrotate 2201 - - logrotate: rotated /var/log/syslog\n<13>1 2026-02-22T14:37:05.000Z app-node-02 systemd 1 - - Finished Periodic Log Rotation.",
+        "category": "service",
+        "severity": "Info",
+        "score": 0,
+        "reason": "Periodic log rotation process completed for system logs. This is a standard system maintenance task ensuring log file manageability.",
+        "recommended_action": null,
+        "confidence": 1.0,
+        "extracted_entities": {
+            "process": "logrotate",
+            "service": "logrotate"
+        },
+        "dedupe_key": "SYSTEM_LOG_ROTATION_FINISHED"
+    },
+    {
+        "timestamp": "2026-02-22T14:40:00.000Z",
+        "raw_line": "<14>1 2026-02-22T14:40:00.000Z app-node-01 docker-d 400 - - Container 'redis-cache' exited with status 137 (OOM)\n<13>1 2026-02-22T14:40:05.000Z app-node-01 systemd 1 - - docker-container-redis.service: Restarting...\n<13>1 2026-02-22T14:40:10.000Z app-node-01 systemd 1 - - docker-container-redis.service: Started.",
+        "category": "kernel",
+        "severity": "High",
+        "score": 7,
+        "reason": "A critical application container 'redis-cache' experienced an Out-Of-Memory (OOM) error, causing it to exit and automatically restart. This indicates potential resource starvation or a memory leak within the container.",
+        "recommended_action": "Investigate memory usage patterns for the 'redis-cache' container. Adjust resource limits (e.g., memory) for the container or analyze the application within for memory leaks.",
+        "confidence": 0.95,
+        "extracted_entities": {
+            "process": "docker-d",
+            "service": "redis-cache"
+        },
+        "dedupe_key": "DOCKER_CONTAINER_OOM_RESTART"
+    },
+    {
+        "timestamp": "2026-02-22T14:45:00.000Z",
+        "raw_line": "<14>1 2026-02-22T14:45:00.000Z mgmt-node-01 cron 991 - - (root) CMD ( /usr/bin/security_audit --full )",
+        "category": "service",
+        "severity": "Info",
+        "score": 1,
+        "reason": "A routine full security audit was initiated by root via cron. This is a proactive security measure and normal operation.",
+        "recommended_action": "Ensure that the results of the security audit are regularly reviewed and any identified vulnerabilities are addressed.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "user": "root",
+            "process": "cron",
+            "command": "/usr/bin/security_audit --full"
+        },
+        "dedupe_key": "CRON_ROOT_SECURITY_AUDIT"
+    },
+    {
+        "timestamp": "2026-02-22T14:46:20.000Z",
+        "raw_line": "<13>1 2026-02-22T14:46:20.000Z mgmt-node-01 audit 992 - - Audit: User 'sysadmin' modified file /etc/hosts\n<13>1 2026-02-22T14:46:25.000Z mgmt-node-01 audit 992 - - Audit: User 'sysadmin' modified file /etc/ssh/sshd_config\n<12>1 2026-02-22T14:47:00.000Z mgmt-node-01 systemd 1 - - Reloading OpenBSD Secure Shell server...\n<13>1 2026-02-22T14:47:01.000Z mgmt-node-01 systemd 1 - - Reloaded OpenBSD Secure Shell server.",
+        "category": "auth",
+        "severity": "Medium",
+        "score": 6,
+        "reason": "User 'sysadmin' modified critical system configuration files, `/etc/hosts` and `/etc/ssh/sshd_config`, followed by a reload of the SSH service. While potentially legitimate administrative action, changes to SSH configuration are high-impact and require verification.",
+        "recommended_action": "Verify if the user 'sysadmin' authorized and intended these specific changes. Review the exact modifications made to `/etc/hosts` and `/etc/ssh/sshd_config` to ensure no unauthorized or insecure configurations were introduced.",
+        "confidence": 0.85,
+        "extracted_entities": {
+            "user": "sysadmin",
+            "file": [
+                "/etc/hosts",
+                "/etc/ssh/sshd_config"
+            ],
+            "service": "sshd"
+        },
+        "dedupe_key": "SYSADMIN_MODIFIED_CRITICAL_CONFIG_RELOAD_SSH"
+    },
+    {
+        "timestamp": "2026-02-22T14:50:00.000Z",
+        "raw_line": "<13>1 2026-02-22T14:50:00.000Z app-node-01 python 4450 ID99 - [METRIC] CPU usage at 88%\n<13>1 2026-02-22T14:51:00.000Z app-node-01 python 4450 ID99 - [METRIC] CPU usage at 94%\n<12>1 2026-02-22T14:52:00.000Z app-node-01 python 4450 ID99 - [ALERT] High CPU threshold exceeded.",
+        "category": "service",
+        "severity": "Medium",
+        "score": 5,
+        "reason": "CPU usage for process 'python 4450' has rapidly increased and exceeded a defined high threshold, indicating a performance bottleneck or an issue with the application.",
+        "recommended_action": "Investigate the 'python 4450' process to identify the root cause of high CPU utilization. Review application logs and code for inefficiencies or unexpected workload. Consider scaling options.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "process": "python"
+        },
+        "dedupe_key": "APP_HIGH_CPU_ALERT"
+    },
+    {
+        "timestamp": "2026-02-22T14:55:00.000Z",
+        "raw_line": "<13>1 2026-02-22T14:55:00.000Z app-node-01 scaler 55 - - Autoscale: Adding 1 new node 'app-node-03'\n<13>1 2026-02-22T14:56:00.000Z app-node-01 scaler 55 - - Autoscale: Node 'app-node-03' is now ACTIVE",
+        "category": "service",
+        "severity": "Info",
+        "score": 1,
+        "reason": "The autoscaler successfully provisioned and activated a new node 'app-node-03' to handle increased load, likely in response to the detected high CPU usage. This indicates a positive operational response to system demands.",
+        "recommended_action": "Monitor the performance of the newly added node and overall cluster utilization. Verify the autoscale policy is functioning as expected and efficiently distributing the workload.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "service": "scaler",
+            "node": "app-node-03"
+        },
+        "dedupe_key": "AUTOSCALE_ADD_NODE_SUCCESS"
+    }
+]

@@ -1,0 +1,506 @@
+[
+    {
+        "timestamp": "Oct 11 22:14:15",
+        "raw_line": "Oct 11 22:14:15: %ASA-6-106100: access-list OUTSIDE denied tcp outside/192.168.150.77(80) -> inside/10.0.0.5(443) hit-cnt 1\nOct 11 22:14:16: %ASA-6-106100: access-list OUTSIDE denied tcp outside/192.168.150.78(80) -> inside/10.0.0.5(443) hit-cnt 1\nOct 11 22:14:17: %ASA-6-106100: access-list OUTSIDE denied tcp outside/192.168.150.79(80) -> inside/10.0.0.5(443) hit-cnt 1",
+        "category": "network",
+        "severity": "Info",
+        "score": 2,
+        "reason": "Firewall successfully denied connections from multiple external IPs to an internal host on port 443. This is expected firewall behavior, but multiple attempts in a short timeframe could indicate reconnaissance activity.",
+        "recommended_action": "Monitor for continued attempts from these or other external IPs, or if the destination port/IP is unusual. Consider blocking the source IPs if patterns persist.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": "192.168.150.77, 192.168.150.78, 192.168.150.79, 10.0.0.5",
+            "user": null,
+            "process": null,
+            "port": "80, 443",
+            "service": "tcp"
+        },
+        "dedupe_key": "FIREWALL_DENY_MULTIPLE_SRC_TO_DST_PORT_443"
+    },
+    {
+        "timestamp": "",
+        "raw_line": "CEF:0|Trend Micro|Deep Security Agent|20.0.123|10|Custom IPS Rule|8|src=192.168.1.100 dst=172.16.0.1 msg=SQL Injection Attempt in URI",
+        "category": "network",
+        "severity": "High",
+        "score": 8,
+        "reason": "An Intrusion Prevention System (IPS) detected a SQL Injection attempt, indicating an active attack against a web application. This is a critical web vulnerability that could lead to data compromise.",
+        "recommended_action": "Investigate the source IP (192.168.1.100) and the targeted application (172.16.0.1) immediately. Review application logs for further details and patch vulnerabilities.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "192.168.1.100, 172.16.0.1",
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": "SQL Injection"
+        },
+        "dedupe_key": "IPS_SQL_INJECTION_ATTEMPT"
+    },
+    {
+        "timestamp": "",
+        "raw_line": "CEF:0|Trend Micro|Deep Security Agent|20.0.123|10|Custom IPS Rule|8|src=192.168.1.101 dst=172.16.0.1 msg=Cross-Site Scripting (XSS)",
+        "category": "network",
+        "severity": "High",
+        "score": 7,
+        "reason": "An Intrusion Prevention System (IPS) detected a Cross-Site Scripting (XSS) attempt, indicating a potential attack against a web application. XSS can lead to session hijacking or defacement.",
+        "recommended_action": "Investigate the source IP (192.168.1.101) and the targeted application (172.16.0.1). Review application logs for more context and apply necessary security patches.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "192.168.1.101, 172.16.0.1",
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": "XSS"
+        },
+        "dedupe_key": "IPS_XSS_ATTEMPT"
+    },
+    {
+        "timestamp": "Oct 11 22:15:01",
+        "raw_line": "Oct 11 22:15:01: %SYS-5-CONFIG_I: Configured from console by vty0 (192.168.1.50)",
+        "category": "auth",
+        "severity": "Info",
+        "score": 3,
+        "reason": "A configuration change was made on a network device via console by a VTY session from IP 192.168.1.50. This is a normal operational event but requires auditing to ensure authorization.",
+        "recommended_action": "Verify if the configuration change was authorized. Review the exact changes made if possible, and ensure proper access controls are in place for console/VTY access.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": "192.168.1.50",
+            "user": null,
+            "process": "vty0",
+            "port": null,
+            "service": null
+        },
+        "dedupe_key": "NETWORK_CONFIG_CHANGE_VTY"
+    },
+    {
+        "timestamp": "Oct 11 22:15:10",
+        "raw_line": "Oct 11 22:15:10: %ASA-4-106023: Deny tcp src outside:203.0.113.10/443 dst inside:10.1.1.25/51500 by access-group \"dmz_access\"",
+        "category": "network",
+        "severity": "Medium",
+        "score": 5,
+        "reason": "The firewall denied an incoming TCP connection from a public IP (203.0.113.10) on port 443 to an internal host (10.1.1.25) on a high port (51500). While denied, it's a probe or potential attack attempt.",
+        "recommended_action": "Investigate the source IP (203.0.113.10) for known threats. Ensure internal host 10.1.1.25 is not running any unexpected services on high ports, and review firewall rules for proper scope.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": "203.0.113.10, 10.1.1.25",
+            "user": null,
+            "process": null,
+            "port": "443, 51500",
+            "service": "tcp"
+        },
+        "dedupe_key": "FIREWALL_DENY_EXTERNAL_TO_INTERNAL_HIGH_PORT"
+    },
+    {
+        "timestamp": "Oct 11 22:16:10",
+        "raw_line": "Oct 11 22:16:10: %SEC-6-IPACCESSLOGP: list 101 denied udp 172.16.1.10(123) -> 8.8.8.8(123), 1 packet",
+        "category": "network",
+        "severity": "Info",
+        "score": 2,
+        "reason": "An access list successfully denied a UDP connection from an internal host (172.16.1.10) attempting to reach an external DNS server (8.8.8.8) on port 123 (NTP). This could indicate a host attempting to bypass configured NTP or a misconfigured client.",
+        "recommended_action": "Verify if host 172.16.1.10 should be allowed to reach external NTP servers. If not, investigate why it's attempting to and remediate any misconfigurations.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": "172.16.1.10, 8.8.8.8",
+            "user": null,
+            "process": null,
+            "port": "123",
+            "service": "udp, ntp"
+        },
+        "dedupe_key": "ACL_DENY_INTERNAL_TO_EXTERNAL_NTP"
+    },
+    {
+        "timestamp": "Oct 11 22:18:44",
+        "raw_line": "Oct 11 22:18:44: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down",
+        "category": "network",
+        "severity": "Medium",
+        "score": 5,
+        "reason": "A network interface's line protocol changed state to down. This indicates a physical or logical connectivity issue, which can impact network availability and services.",
+        "recommended_action": "Investigate the cause of the interface going down on GigabitEthernet0/1. Check cabling, power, connected devices, and interface configuration.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": null,
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": "GigabitEthernet0/1"
+        },
+        "dedupe_key": "NETWORK_INTERFACE_DOWN"
+    },
+    {
+        "timestamp": "Oct 11 22:19:05",
+        "raw_line": "Oct 11 22:19:05: %OSPF-5-ADJCHG: Process 1, Nbr 10.255.255.2 on GigabitEthernet0/2 from FULL to DOWN",
+        "category": "network",
+        "severity": "Medium",
+        "score": 6,
+        "reason": "An OSPF neighbor adjacency transitioned from FULL to DOWN, indicating a routing issue or connectivity loss with a neighboring router (10.255.255.2). This can lead to routing instability or traffic black holes.",
+        "recommended_action": "Investigate why OSPF neighbor 10.255.255.2 went down on GigabitEthernet0/2. Check link status, OSPF configuration, and reachability of the neighbor.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "10.255.255.2",
+            "user": null,
+            "process": "OSPF",
+            "port": null,
+            "service": "GigabitEthernet0/2"
+        },
+        "dedupe_key": "OSPF_NEIGHBOR_DOWN"
+    },
+    {
+        "timestamp": "",
+        "raw_line": "CEF:0|Fortinet|FortiGate|6.4.2|00012|Virus Detected|10|srcip=10.1.1.20 dstip=8.8.8.8 file=malware.exe msg=\"File blocked\"",
+        "category": "network",
+        "severity": "Critical",
+        "score": 9,
+        "reason": "A FortiGate firewall detected and blocked a known virus (\"malware.exe\") attempting to egress from an internal host (10.1.1.20). This indicates a potentially compromised internal host.",
+        "recommended_action": "Isolate the source host (10.1.1.20) immediately to prevent further spread. Perform a full forensic investigation and thorough malware removal.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "10.1.1.20, 8.8.8.8",
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": "Virus Detected"
+        },
+        "dedupe_key": "FORTIGATE_VIRUS_DETECTED_BLOCKED"
+    },
+    {
+        "timestamp": "",
+        "raw_line": "CEF:0|Fortinet|FortiGate|6.4.2|00012|Virus Detected|10|srcip=10.1.1.21 dstip=8.8.8.8 file=trojan.exe msg=\"File quarantined\"",
+        "category": "network",
+        "severity": "Critical",
+        "score": 9,
+        "reason": "A FortiGate firewall detected and quarantined a Trojan (\"trojan.exe\") from an internal host (10.1.1.21). This indicates a potentially compromised internal host.",
+        "recommended_action": "Isolate the source host (10.1.1.21) immediately to prevent further spread. Perform a full forensic investigation and thorough malware removal.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "10.1.1.21, 8.8.8.8",
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": "Virus Detected"
+        },
+        "dedupe_key": "FORTIGATE_TROJAN_DETECTED_QUARANTINED"
+    },
+    {
+        "timestamp": "Oct 11 22:20:01",
+        "raw_line": "Oct 11 22:20:01: %ASA-1-105005: (Primary) Power supply unit 1 failed.",
+        "category": "network",
+        "severity": "Critical",
+        "score": 10,
+        "reason": "A primary power supply unit on the ASA firewall has failed. This is a critical hardware failure that could lead to loss of redundancy and eventual system shutdown if the remaining power supply fails.",
+        "recommended_action": "Immediately investigate the failed power supply unit 1. Initiate replacement procedures to restore redundancy and prevent potential service disruption.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": null,
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": "Power supply unit 1"
+        },
+        "dedupe_key": "ASA_POWER_SUPPLY_FAILURE"
+    },
+    {
+        "timestamp": "Oct 11 22:20:05",
+        "raw_line": "Oct 11 22:20:05: %ASA-1-105008: (Primary) High Temperature detected on Chassis.",
+        "category": "network",
+        "severity": "Critical",
+        "score": 9,
+        "reason": "The ASA chassis detected a high temperature. This indicates a potential cooling issue or environmental problem, which can lead to hardware damage, performance degradation, or an emergency shutdown.",
+        "recommended_action": "Check the physical environment of the ASA, including cooling systems and airflow. Ensure fans are functioning correctly and address any heat sources.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": null,
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": "Chassis temperature"
+        },
+        "dedupe_key": "ASA_HIGH_TEMPERATURE_CHASSIS"
+    },
+    {
+        "timestamp": "Oct 11 22:21:00",
+        "raw_line": "Oct 11 22:21:00: %SYS-5-RELOAD: Reload requested by jdoe. Reason: Maintenance.",
+        "category": "service",
+        "severity": "Medium",
+        "score": 5,
+        "reason": "A system reload was requested by user 'jdoe' for maintenance. This is a planned or unplanned service disruption that impacts system availability.",
+        "recommended_action": "Verify if the reload was authorized and scheduled. Confirm system has come back up successfully and monitor services for stability.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": null,
+            "user": "jdoe",
+            "process": null,
+            "port": null,
+            "service": "reload"
+        },
+        "dedupe_key": "SYSTEM_RELOAD_REQUESTED_USER"
+    },
+    {
+        "timestamp": "",
+        "raw_line": "CEF:0|CheckPoint|SmartDefense|1.0|2|Port Scan|4|src=45.33.22.11 dst=192.168.1.5 msg=\"Horizontal scan\"",
+        "category": "network",
+        "severity": "High",
+        "score": 7,
+        "reason": "CheckPoint SmartDefense detected a port scan from an external IP, which is a common reconnaissance technique used by attackers to map network services.",
+        "recommended_action": "Investigate the source IP (45.33.22.11) for known threat intelligence. Consider blocking the source IP if reconnaissance continues or escalates.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "45.33.22.11, 192.168.1.5",
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": "Port Scan"
+        },
+        "dedupe_key": "CHECKPOINT_PORTSCAN_DETECTED"
+    },
+    {
+        "timestamp": "",
+        "raw_line": "CEF:0|CheckPoint|SmartDefense|1.0|3|Syn Flood|9|src=45.33.22.12 dst=192.168.1.5 msg=\"DDoS Attempt\"",
+        "category": "network",
+        "severity": "Critical",
+        "score": 9,
+        "reason": "CheckPoint SmartDefense detected a SYN Flood, indicating a Distributed Denial of Service (DDoS) attempt against an internal host. This can severely impact service availability.",
+        "recommended_action": "Activate DDoS mitigation procedures. Block the source IP (45.33.22.12) and monitor network performance and the targeted host (192.168.1.5).",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "45.33.22.12, 192.168.1.5",
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": "Syn Flood, DDoS"
+        },
+        "dedupe_key": "CHECKPOINT_SYN_FLOOD_ATTEMPT"
+    },
+    {
+        "timestamp": "Oct 11 22:25:00",
+        "raw_line": "Oct 11 22:25:00: %ASA-3-212011: SNMP engineBoots is set to maximum value. Reason: error accessing data.",
+        "category": "service",
+        "severity": "High",
+        "score": 7,
+        "reason": "The SNMP engineBoots counter reached its maximum, indicating an underlying configuration or data storage issue on the ASA. This can impact monitoring and potentially lead to service instability.",
+        "recommended_action": "Investigate the ASA's file system or flash memory for errors. Consider restarting the SNMP service or the device during a maintenance window if data persistence issues are suspected.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": null,
+            "user": null,
+            "process": "SNMP",
+            "port": null,
+            "service": null
+        },
+        "dedupe_key": "ASA_SNMP_ENGINEBOOTS_MAX"
+    },
+    {
+        "timestamp": "Oct 11 22:30:00",
+        "raw_line": "Oct 11 22:30:00: %ASA-5-111008: User 'admin' executed command: show run",
+        "category": "auth",
+        "severity": "Info",
+        "score": 2,
+        "reason": "User 'admin' executed a 'show run' command on the ASA. This is a normal administrative action to inspect the running configuration.",
+        "recommended_action": "Verify if the 'admin' user activity is expected and authorized. Regularly audit administrative access and commands.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": null,
+            "user": "admin",
+            "process": null,
+            "port": null,
+            "service": null
+        },
+        "dedupe_key": "ASA_ADMIN_COMMAND_SHOW_RUN"
+    },
+    {
+        "timestamp": "Oct 11 22:30:05",
+        "raw_line": "Oct 11 22:30:05: %ASA-5-111008: User 'admin' executed command: write mem",
+        "category": "auth",
+        "severity": "Medium",
+        "score": 4,
+        "reason": "User 'admin' saved the running configuration to memory on the ASA. This indicates a configuration change was made and persisted.",
+        "recommended_action": "Verify if the configuration change was authorized and intended. Review recent changes made by the 'admin' user.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": null,
+            "user": "admin",
+            "process": null,
+            "port": null,
+            "service": null
+        },
+        "dedupe_key": "ASA_ADMIN_COMMAND_WRITE_MEM"
+    },
+    {
+        "timestamp": "",
+        "raw_line": "CEF:0|Symantec|Endpoint Protection|14.2|105|Download Insight|1|src=10.0.2.15 file=unknown.msi",
+        "category": "disk",
+        "severity": "Low",
+        "score": 3,
+        "reason": "Symantec Download Insight detected the download of an 'unknown.msi' file. While not explicitly malicious, unknown files can pose a risk and warrant investigation.",
+        "recommended_action": "Investigate the user's activity on host 10.0.2.15. Verify the legitimacy and origin of the 'unknown.msi' file. Educate users about safe download practices.",
+        "confidence": 0.8,
+        "extracted_entities": {
+            "ip": "10.0.2.15",
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": null
+        },
+        "dedupe_key": "SYMANTEC_DOWNLOAD_UNKNOWN_MSI"
+    },
+    {
+        "timestamp": "",
+        "raw_line": "CEF:0|Symantec|Endpoint Protection|14.2|105|Download Insight|5|src=10.0.2.16 file=ransom.exe",
+        "category": "disk",
+        "severity": "Critical",
+        "score": 9,
+        "reason": "Symantec Download Insight detected the download of 'ransom.exe', a file highly indicative of ransomware. This is a critical threat and suggests a potential infection.",
+        "recommended_action": "Immediately isolate host 10.0.2.16 from the network to prevent propagation. Initiate incident response procedures, including forensic analysis and malware remediation.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "10.0.2.16",
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": null
+        },
+        "dedupe_key": "SYMANTEC_DOWNLOAD_RANSOMWARE"
+    },
+    {
+        "timestamp": "Oct 11 22:45:12",
+        "raw_line": "Oct 11 22:45:12: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up",
+        "category": "network",
+        "severity": "Info",
+        "score": 1,
+        "reason": "A network interface's line protocol has changed state to up. This indicates that connectivity has been restored or successfully initialized.",
+        "recommended_action": "No immediate action required. Verify that associated network services are functioning correctly. If it was previously down, confirm the underlying issue has been resolved.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": null,
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": "GigabitEthernet0/1"
+        },
+        "dedupe_key": "NETWORK_INTERFACE_UP"
+    },
+    {
+        "timestamp": "Oct 11 22:46:00",
+        "raw_line": "Oct 11 22:46:00: %OSPF-5-ADJCHG: Process 1, Nbr 10.255.255.2 on GigabitEthernet0/2 from DOWN to FULL",
+        "category": "network",
+        "severity": "Info",
+        "score": 1,
+        "reason": "An OSPF neighbor adjacency transitioned from DOWN to FULL, indicating that routing has been fully re-established with neighbor 10.255.255.2.",
+        "recommended_action": "No immediate action required. Monitor OSPF routing for stability and verify full network reachability.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": "10.255.255.2",
+            "user": null,
+            "process": "OSPF",
+            "port": null,
+            "service": "GigabitEthernet0/2"
+        },
+        "dedupe_key": "OSPF_NEIGHBOR_UP_TO_FULL"
+    },
+    {
+        "timestamp": "",
+        "raw_line": "CEF:0|ArcSight|Connector|7.1|200|Internal Buffer Full|6|msg=\"Events are being dropped\"",
+        "category": "service",
+        "severity": "High",
+        "score": 7,
+        "reason": "The ArcSight connector's internal buffer is full, causing security events to be dropped. This means critical log data is not reaching the SIEM, creating a blind spot in security monitoring.",
+        "recommended_action": "Investigate the ArcSight connector and SIEM for performance bottlenecks, high event rates, or processing issues. Consider adjusting buffer sizes or scaling SIEM resources.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": null,
+            "user": null,
+            "process": "ArcSight Connector",
+            "port": null,
+            "service": "SIEM"
+        },
+        "dedupe_key": "SIEM_CONNECTOR_BUFFER_FULL"
+    },
+    {
+        "timestamp": "",
+        "raw_line": "CEF:0|ArcSight|Connector|7.1|201|Connection Lost|10|msg=\"SIEM unavailable\"",
+        "category": "service",
+        "severity": "Critical",
+        "score": 10,
+        "reason": "The ArcSight connector lost its connection to the SIEM, rendering the SIEM unavailable for log ingestion. This is a critical failure, as all security events are likely being lost.",
+        "recommended_action": "Immediately investigate the ArcSight SIEM's status, network connectivity, and associated services. Restore the connection as soon as possible to resume security monitoring.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": null,
+            "user": null,
+            "process": "ArcSight Connector",
+            "port": null,
+            "service": "SIEM"
+        },
+        "dedupe_key": "SIEM_CONNECTION_LOST"
+    },
+    {
+        "timestamp": "Oct 11 22:50:00",
+        "raw_line": "Oct 11 22:50:00: %ASA-6-302013: Built outbound TCP connection 12345 for outside:1.1.1.1/443",
+        "category": "network",
+        "severity": "Info",
+        "score": 1,
+        "reason": "An outbound TCP connection was successfully established from the ASA to an external IP (1.1.1.1) on port 443. This is a normal and expected firewall operation.",
+        "recommended_action": "Monitor for unusual patterns of outbound connections. No immediate action is required unless the destination IP is known to be malicious.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": "1.1.1.1",
+            "user": null,
+            "process": null,
+            "port": "443",
+            "service": "tcp"
+        },
+        "dedupe_key": "ASA_OUTBOUND_TCP_CONN_BUILT"
+    },
+    {
+        "timestamp": "Oct 11 22:50:01",
+        "raw_line": "Oct 11 22:50:01: %ASA-6-302014: Teardown TCP connection 12345 for outside:1.1.1.1/443",
+        "category": "network",
+        "severity": "Info",
+        "score": 1,
+        "reason": "An outbound TCP connection from the ASA was successfully torn down. This is a normal network event signifying the end of a session.",
+        "recommended_action": "No action required.",
+        "confidence": 0.9,
+        "extracted_entities": {
+            "ip": "1.1.1.1",
+            "user": null,
+            "process": null,
+            "port": "443",
+            "service": "tcp"
+        },
+        "dedupe_key": "ASA_OUTBOUND_TCP_CONN_TEARDOWN"
+    },
+    {
+        "timestamp": "Oct 11 22:55:00",
+        "raw_line": "Oct 11 22:55:00: %ASA-4-401004: Shunned host 192.168.150.77 due to repeated access-list violations.",
+        "category": "network",
+        "severity": "Medium",
+        "score": 6,
+        "reason": "The ASA firewall automatically shunned host 192.168.150.77 due to repeated access-list violations. This indicates persistent suspicious or unauthorized activity from this host.",
+        "recommended_action": "Investigate host 192.168.150.77 for compromise, misconfiguration, or malicious intent. Review the specific access-list violations and consider blocking the host permanently if deemed hostile.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "192.168.150.77",
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": null
+        },
+        "dedupe_key": "ASA_HOST_SHUNNED_ACL_VIOLATIONS"
+    },
+    {
+        "timestamp": "Oct 11 22:56:00",
+        "raw_line": "Oct 11 22:56:00: %ASA-4-401004: Shunned host 192.168.150.78 due to repeated access-list violations.",
+        "category": "network",
+        "severity": "Medium",
+        "score": 6,
+        "reason": "The ASA firewall automatically shunned host 192.168.150.78 due to repeated access-list violations. This indicates persistent suspicious or unauthorized activity from this host.",
+        "recommended_action": "Investigate host 192.168.150.78 for compromise, misconfiguration, or malicious intent. Review the specific access-list violations and consider blocking the host permanently if deemed hostile.",
+        "confidence": 1.0,
+        "extracted_entities": {
+            "ip": "192.168.150.78",
+            "user": null,
+            "process": null,
+            "port": null,
+            "service": null
+        },
+        "dedupe_key": "ASA_HOST_SHUNNED_ACL_VIOLATIONS"
+    }
+]

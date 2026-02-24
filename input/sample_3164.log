@@ -1,0 +1,30 @@
+Feb 22 09:15:01 server-prod sshd[5678]: Failed password for invalid user admin from 192.168.1.105 port 42312 ssh2
+Feb 22 09:15:03 server-prod sshd[5678]: Failed password for invalid user root from 192.168.1.105 port 42312 ssh2
+Feb 22 09:15:05 server-prod sshd[5678]: Failed password for invalid user support from 192.168.1.105 port 42312 ssh2
+Feb 22 09:15:08 server-prod sshd[5678]: Failed password for invalid user guest from 192.168.1.105 port 42312 ssh2
+Feb 22 09:15:10 server-prod sshd[5678]: Failed password for invalid user user1 from 192.168.1.105 port 42312 ssh2
+Feb 22 09:15:12 server-prod sshd[5678]: Failed password for invalid user test from 192.168.1.105 port 42312 ssh2
+Feb 22 09:15:15 server-prod sshd[5678]: Failed password for invalid user oracle from 192.168.1.105 port 42312 ssh2
+Feb 22 09:15:18 server-prod sshd[5678]: Failed password for invalid user mysql from 192.168.1.105 port 42312 ssh2
+Feb 22 09:15:20 server-prod sshd[5678]: Received disconnect from 192.168.1.105 port 42312:11: Bye [preauth]
+Feb 22 09:15:21 server-prod sshd[5678]: Disconnected from 192.168.1.105 port 42312 [preauth]
+Feb 22 09:16:01 server-prod sshd[5701]: Failed password for invalid user admin from 192.168.1.105 port 42320 ssh2
+Feb 22 09:16:03 server-prod sshd[5701]: Failed password for invalid user root from 192.168.1.105 port 42320 ssh2
+Feb 22 09:16:05 server-prod sshd[5701]: Failed password for invalid user backup from 192.168.1.105 port 42320 ssh2
+Feb 22 09:16:08 server-prod sshd[5701]: Failed password for invalid user info from 192.168.1.105 port 42320 ssh2
+Feb 22 09:16:10 server-prod sshd[5701]: Failed password for invalid user nagios from 192.168.1.105 port 42320 ssh2
+Feb 22 09:16:12 server-prod sshd[5701]: Failed password for invalid user webmaster from 192.168.1.105 port 42320 ssh2
+Feb 22 09:16:15 server-prod sshd[5701]: Failed password for invalid user data from 192.168.1.105 port 42320 ssh2
+Feb 22 09:16:18 server-prod sshd[5701]: Failed password for invalid user dev from 192.168.1.105 port 42320 ssh2
+Feb 22 09:16:20 server-prod sshd[5701]: Received disconnect from 192.168.1.105 port 42320:11: Bye [preauth]
+Feb 22 09:17:05 server-prod sshd[5725]: Accepted password for jdoe from 192.168.1.50 port 50212 ssh2
+Feb 22 09:17:10 server-prod sshd[5725]: pam_unix(sshd:session): session opened for user jdoe by (uid=0)
+Feb 22 09:18:01 server-prod CRON[5800]: (root) CMD ( /usr/local/bin/security_check.sh )
+Feb 22 09:20:45 server-prod kernel: [12500.12] TCP: request_sock_TCP: Possible SYN flooding on port 80. Sending cookies.
+Feb 22 09:20:50 server-prod kernel: [12501.05] TCP: request_sock_TCP: Possible SYN flooding on port 80. Sending cookies.
+Feb 22 09:20:55 server-prod kernel: [12502.10] TCP: request_sock_TCP: Possible SYN flooding on port 80. Sending cookies.
+Feb 22 09:25:01 server-prod sudo: jdoe : TTY=pts/0 ; PWD=/home/jdoe ; USER=root ; COMMAND=/usr/bin/tail -f /var/log/auth.log
+Feb 22 09:26:12 server-prod sudo: jdoe : TTY=pts/0 ; PWD=/home/jdoe ; USER=root ; COMMAND=/usr/bin/grep "Failed" /var/log/syslog
+Feb 22 09:30:45 server-prod systemd[1]: Stopping User Manager for UID 1001...
+Feb 22 09:30:50 server-prod systemd[1]: Stopped User Manager for UID 1001.
+Feb 22 09:30:55 server-prod systemd[1]: Removed slice User Slice of jdoe.
